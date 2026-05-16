@@ -18,11 +18,11 @@ class CourierService
         // Support search
         if (!empty($params['search'])) {
             $search = $params['search'];
-            $keywords = explode(' ', $search);
+            // Split by space or plus sign
+            $keywords = preg_split('/[\s+]+/', $search, -1, PREG_SPLIT_NO_EMPTY);
             
             $query->where(function (Builder $q) use ($keywords) {
                 foreach ($keywords as $keyword) {
-                    if (trim($keyword) === '') continue;
                     $q->where('name', 'like', '%' . $keyword . '%');
                 }
             });
